@@ -1,0 +1,97 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="row g-4 mb-5 align-items-center">
+    <div class="col-md-6">
+        <h1 class="fw-bold mb-2">Flight Archives</h1>
+        <p class="text-muted small">Historical approach analysis and landing classifications.</p>
+    </div>
+    <div class="col-md-6">
+        <form class="d-flex gap-2" method="GET">
+            <div class="input-group">
+                <span class="input-group-text"><i class="fas fa-airline"></i></span>
+                <input type="text" name="airline" class="form-control form-control-sm" placeholder="Search Airline..." value="{{ request.GET.airline }}">
+            </div>
+            <div class="input-group">
+                <span class="input-group-text"><i class="fas fa-map-pin"></i></span>
+                <input type="text" name="airport" class="form-control form-control-sm" placeholder="Search Airport..." value="{{ request.GET.airport }}">
+            </div>
+            <button type="submit" class="btn btn-sm btn-primary px-4"><i class="fas fa-search me-2"></i>Search</button>
+        </form>
+    </div>
+</div>
+
+<div class="card overflow-hidden">
+    <div class="table-responsive">
+        <table class="table table-hover mb-0 history-table">
+            <thead>
+                <tr>
+                    <th class="ps-4 py-3"><i class="fas fa-clock me-2"></i>Timestamp / Flight</th>
+                    <th><i class="fas fa-location-dot me-2"></i>Airport / Region</th>
+                    <th><i class="fas fa-plane me-2"></i>Aircraft Model</th>
+                    <th><i class="fas fa-trending-up me-2"></i>Prediction</th>
+                    <th><i class="fas fa-wave-square me-2"></i>Stability</th>
+                    <th class="pe-4 text-center"><i class="fas fa-exclamation-triangle me-2"></i>Risk</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for i in objs %}
+                <tr class="fade-in" style="animation-delay: {{ forloop.counter }}0ms;">
+                    <td class="ps-4">
+                        <div class="fw-bold text-dark">{{ i.Activity_Id }}</div>
+                        <div class="small text-muted">{{ i.Timestamp|date:"Y-m-d H:i" }}</div>
+                    </td>
+                    <td>
+                        <div class="fw-bold text-dark">{{ i.Landing_Airport }}</div>
+                        <div class="small text-muted"><i class="fas fa-globe-americas me-1"></i>{{ i.GEO_Region }}</div>
+                    </td>
+                    <td>
+                        <span class="small text-dark">{{ i.Aircraft_Model }}</span>
+                    </td>
+                    <td>
+                        <span class="badge px-3 py-2 fw-bold {% if i.Prediction == 'Soft Landing' %}badge-pred-soft{% else %}badge-pred-hard{% endif %}">
+                            <i class="fas fa-{% if i.Prediction == 'Soft Landing' %}cloud{% else %}triangle-exclamation{% endif %} me-1"></i>{{ i.Prediction|upper }}
+                        </span>
+                    </td>
+                    <td>
+                        <div class="d-flex align-items-center gap-2">
+                            <div class="stability-bar flex-grow-1" style="width: 80px;">
+                                <div class="stability-bar-fill" style="width: {% widthratio i.Stability_Score 1 100 %}%;"></div>
+                            </div>
+                            <span class="small fw-bold text-dark">{% widthratio i.Stability_Score 1 100 %}%</span>
+                        </div>
+                    </td>
+                    <td class="pe-4 text-center">
+                        <div class="d-flex align-items-center justify-content-center gap-2">
+                            <span class="status-indicator {% if i.Risk_Level == 'Low' %}active{% elif i.Risk_Level == 'Medium' %}warning{% else %}danger{% endif %}"></span>
+                            <div class="small text-muted fw-bold">{{ i.Risk_Level }}</div>
+                        </div>
+                    </td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="6" class="text-center py-5">
+                        <div class="text-muted opacity-50">
+                            <i class="fas fa-inbox fa-4x mb-4"></i>
+                            <p class="fw-bold">No prediction history available</p>
+                        </div>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<style>
+    .table tbody tr {
+        animation: slideIn 0.4s ease forwards;
+        opacity: 0;
+    }
+
+    .badge i {
+        font-size: 0.85rem;
+    }
+</style>
+{% endblock %}

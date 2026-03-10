@@ -1,0 +1,97 @@
+{% extends 'RUser/design.html' %}
+{% block userblock %}
+
+<div class="row justify-content-center">
+  <div class="col-lg-10">
+    <div class="card shadow-lg border-0">
+      <div class="card-header bg-black py-3 border-bottom border-primary">
+        <h4 class="mb-0 text-primary"><i class="fas fa-user-plus me-2"></i> Pilot Registration</h4>
+      </div>
+      <div class="card-body p-4 p-md-5">
+
+        {% if object %}
+        <div class="alert alert-success border-success bg-success-subtle text-dark mb-4">
+          <i class="fas fa-check-circle me-2"></i> {{ object }}
+          <a href="{% url 'login' %}" class="alert-link ms-2">Proceed to Login</a>
+        </div>
+        {% endif %}
+
+        <form method="POST" class="row g-4">
+          {% csrf_token %}
+
+          <div class="col-12 mb-2">
+            <h6 class="text-primary text-uppercase small border-bottom border-primary border-opacity-25 pb-2">Account
+              Credentials</h6>
+          </div>
+
+          <div class="col-md-6">
+            <label class="form-label small text-muted">Username</label>
+            <input type="text" name="username" class="form-control bg-dark text-white border-secondary shadow-none"
+              placeholder="Choose a username" required>
+          </div>
+          <div class="col-md-6">
+            <label class="form-label small text-muted">Password</label>
+            <input type="password" name="password" class="form-control bg-dark text-white border-secondary shadow-none"
+              placeholder="••••••••" required>
+          </div>
+
+          <div class="col-md-12">
+            <label class="form-label small text-muted">Email Address</label>
+            <input type="email" name="email" class="form-control bg-dark text-white border-secondary shadow-none"
+              placeholder="pilot@airline.com" required>
+          </div>
+
+          <div class="col-12 mt-5 mb-2">
+            <h6 class="text-primary text-uppercase small border-bottom border-primary border-opacity-25 pb-2">Personal &
+              Location Details</h6>
+          </div>
+
+          <div class="col-md-4">
+            <label class="form-label small text-muted">Phone Number</label>
+            <input type="text" name="phoneno" class="form-control bg-dark text-white border-secondary shadow-none"
+              placeholder="+1..." required>
+          </div>
+          <div class="col-md-4">
+            <label class="form-label small text-muted">Gender</label>
+            <select name="gender" class="form-select bg-dark text-white border-secondary shadow-none">
+              <option value="Male">Male</option>
+              <option value="Female">Female</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+          <div class="col-md-4">
+            <label class="form-label small text-muted">Country</label>
+            <input type="text" name="country" class="form-control bg-dark text-white border-secondary shadow-none"
+              placeholder="Country" required>
+          </div>
+
+          <div class="col-md-4">
+            <label class="form-label small text-muted">State</label>
+            <input type="text" name="state" class="form-control bg-dark text-white border-secondary shadow-none"
+              placeholder="State" required>
+          </div>
+          <div class="col-md-4">
+            <label class="form-label small text-muted">City</label>
+            <input type="text" name="city" class="form-control bg-dark text-white border-secondary shadow-none"
+              placeholder="City" required>
+          </div>
+          <div class="col-md-12">
+            <label class="form-label small text-muted">Full Address</label>
+            <textarea name="address" class="form-control bg-dark text-white border-secondary shadow-none" rows="3"
+              placeholder="Residential address..."></textarea>
+          </div>
+
+          <div class="col-12 text-center mt-5">
+            <button type="submit" class="btn btn-aviation w-100 py-3 mb-3">
+              CREATE PILOT ACCOUNT
+            </button>
+            <p class="text-muted small">Already have an account? <a href="{% url 'login' %}"
+                class="text-primary text-decoration-none fw-bold">Sign In</a></p>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+{% endblock %}

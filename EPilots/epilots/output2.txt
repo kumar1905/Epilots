@@ -1,0 +1,8 @@
+Landing_Count             int64
+Total_Landed_Weight       int64
+Landing_Aircraft_Type    object
+Aircraft_Model           object
+Aircraft_Body_Type       object
+GEO_Region               object
+Airline_Name             object
+dtype: object

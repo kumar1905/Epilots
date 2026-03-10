@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EPilots | Aviation Hub</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Google Fonts -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Inter:wght@300;400;600&display=swap"
+        rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --aviation-bg: #0f1117;
+            --aviation-card: #1a1d26;
+            --aviation-primary: #3b82f6;
+            --aviation-accent: #6366f1;
+            --aviation-text: #ffffff;
+            --aviation-secondary: #a0a4b8;
+            --aviation-success: #10b981;
+            --aviation-warning: #f59e0b;
+            --aviation-danger: #ef4444;
+        }
+
+        body {
+            background-color: var(--aviation-bg);
+            color: var(--aviation-text);
+            font-family: 'Inter', sans-serif;
+            min-height: 100vh;
+        }
+
+        h1,
+        h2,
+        h3,
+        h4,
+        h5,
+        h6,
+        .nav-logo {
+            font-family: 'Orbitron', sans-serif;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--aviation-text) !important;
+        }
+
+        .navbar {
+            background-color: var(--aviation-card) !important;
+            border-bottom: 2px solid var(--aviation-primary);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+        }
+
+        .nav-link {
+            color: var(--aviation-secondary) !important;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            margin: 0 10px;
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            color: var(--aviation-primary) !important;
+        }
+
+        .card {
+            background-color: var(--aviation-card);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 16px;
+            color: var(--aviation-text);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+        }
+
+        .btn-aviation {
+            background: linear-gradient(135deg, var(--aviation-primary), var(--aviation-accent));
+            border: none;
+            border-radius: 50px;
+            color: white;
+            padding: 12px 28px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .btn-aviation:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(59, 130, 246, 0.4);
+            color: white;
+        }
+
+        /* Gradient Progress Bars */
+        .progress {
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .progress-bar-stability {
+            height: 100%;
+            transition: width 0.6s ease;
+        }
+
+        .stability-low {
+            background: linear-gradient(90deg, #ef4444, #f87171);
+        }
+
+        .stability-med {
+            background: linear-gradient(90deg, #f59e0b, #fbbf24);
+        }
+
+        .stability-high {
+            background: linear-gradient(90deg, #10b981, #34d399);
+        }
+
+        /* Badge Pills */
+        .badge-pill {
+            border-radius: 50px;
+            padding: 6px 16px;
+            font-weight: 700;
+            text-transform: uppercase;
+            font-size: 0.75rem;
+        }
+
+        .badge-hard {
+            border: 2px solid var(--aviation-danger);
+            color: var(--aviation-danger);
+            background: rgba(239, 68, 68, 0.1);
+        }
+
+        .badge-soft {
+            border: 2px solid var(--aviation-success);
+            color: var(--aviation-success);
+            background: rgba(16, 185, 129, 0.1);
+        }
+
+        .risk-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            display: inline-block;
+            margin-right: 8px;
+        }
+
+        .mainholder {
+            padding: 60px 0;
+        }
+
+        .text-muted {
+            color: var(--aviation-secondary) !important;
+        }
+
+        label {
+            color: var(--aviation-secondary);
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .form-control {
+            background-color: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: white;
+            border-radius: 10px;
+            padding: 12px;
+        }
+
+        .form-control:focus {
+            background-color: rgba(255, 255, 255, 0.1);
+            border-color: var(--aviation-primary);
+            color: white;
+            box-shadow: none;
+        }
+    </style>
+    {% block extra_css %}{% endblock %}
+</head>
+
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+        <div class="container">
+            <a class="navbar-brand nav-logo d-flex align-items-center" href="#">
+                <i class="fas fa-plane-arrival me-2 text-primary"></i> EPILOTS <small
+                    class="ms-2 fw-normal fs-6 text-muted">Aviation Hub</small>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'Dashboard' %}">DASHBOARD</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'Predict_Landing_Type' %}">PREDICTION ENGINE</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'History' %}">FLIGHT HISTORY</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'ViewYourProfile' %}">PILOT PROFILE</a>
+                    </li>
+                    <li class="nav-item ms-lg-3">
+                        <a class="btn btn-outline-danger btn-sm rounded-pill px-4" href="{% url 'login' %}">LOGOUT</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="mainholder">
+        <div class="container">
+            {% block userblock %}
+            {% endblock %}
+        </div>
+    </div>
+
+    <footer class="footer text-center mt-auto">
+        <div class="container">
+            <p class="mb-0">&copy; 2026 EPILOTS Aviation System. Advanced Predictive Landing Control.</p>
+        </div>
+    </footer>
+
+    <!-- Bootstrap 5 JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    {% block extra_js %}{% endblock %}
+
+</body>
+
+</html>

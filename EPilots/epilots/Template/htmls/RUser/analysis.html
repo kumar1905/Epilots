@@ -1,0 +1,114 @@
+{% extends 'RUser/design.html' %}
+{% block userblock %}
+
+<div class="row justify-content-center">
+    <div class="col-lg-12">
+
+        <div class="card shadow-lg border-0 mb-4">
+            <div
+                class="card-header bg-black py-3 border-bottom border-primary d-flex justify-content-between align-items-center">
+                <h4 class="mb-0 text-primary">
+                    <i class="fas fa-chart-line me-2"></i>
+                    Machine Learning Analysis Dashboard
+                </h4>
+                <a href="{% url 'Predict_Landing_Type' %}" class="btn btn-outline-light btn-sm">
+                    <i class="fas fa-arrow-left me-1"></i> Back to Prediction
+                </a>
+            </div>
+
+            <div class="card-body p-4 p-md-5">
+
+                <!-- Metrics Row -->
+                <h5 class="text-white border-bottom border-secondary pb-2 mb-4">
+                    <i class="fas fa-calculator me-2"></i> Global Model Evaluation Metrics
+                </h5>
+                <div class="row g-4 mb-5 text-center">
+                    <div class="col-md-3">
+                        <div class="p-3 border rounded bg-dark border-secondary">
+                            <div class="text-muted small text-uppercase fw-bold mb-1">Accuracy</div>
+                            <div class="fs-4 text-primary">{{ analysis_data.metrics.accuracy }}</div>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="p-3 border rounded bg-dark border-secondary">
+                            <div class="text-muted small text-uppercase fw-bold mb-1">Precision</div>
+                            <div class="fs-4 text-success">{{ analysis_data.metrics.precision }}</div>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="p-3 border rounded bg-dark border-secondary">
+                            <div class="text-muted small text-uppercase fw-bold mb-1">Recall</div>
+                            <div class="fs-4 text-warning">{{ analysis_data.metrics.recall }}</div>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="p-3 border rounded bg-dark border-secondary">
+                            <div class="text-muted small text-uppercase fw-bold mb-1">F1 Score</div>
+                            <div class="fs-4 text-info">{{ analysis_data.metrics.f1 }}</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Charts Grid -->
+                <h5 class="text-white border-bottom border-secondary pb-2 mb-4">
+                    <i class="fas fa-chart-pie me-2"></i> Visual Analytics
+                </h5>
+
+                <div class="row g-4">
+
+                    <!-- Confusion Matrix -->
+                    <div class="col-md-6">
+                        <div class="card bg-dark border-secondary h-100">
+                            <div class="card-body text-center">
+                                <img src="{{ analysis_data.charts.cm }}" alt="Confusion Matrix"
+                                    class="img-fluid rounded">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ROC Curve -->
+                    <div class="col-md-6">
+                        <div class="card bg-dark border-secondary h-100">
+                            <div class="card-body text-center">
+                                {% if analysis_data.charts.roc %}
+                                <img src="{{ analysis_data.charts.roc }}" alt="ROC Curve" class="img-fluid rounded">
+                                {% else %}
+                                <div class="d-flex align-items-center justify-content-center h-100 text-muted">
+                                    <p>ROC Curve not available for multiclass without binarization.</p>
+                                </div>
+                                {% endif %}
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Probability Chart -->
+                    <div class="col-md-6">
+                        <div class="card bg-dark border-secondary h-100">
+                            <div class="card-body text-center">
+                                <img src="{{ analysis_data.charts.prob }}" alt="Prediction Probabilities"
+                                    class="img-fluid rounded">
+                                <p class="text-muted small mt-2">Probability distribution for the latest prediction.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Risk Distribution -->
+                    <div class="col-md-6">
+                        <div class="card bg-dark border-secondary h-100">
+                            <div class="card-body text-center">
+                                <img src="{{ analysis_data.charts.risk }}" alt="Risk Level Distribution"
+                                    class="img-fluid rounded">
+                                <p class="text-muted small mt-2">Cumulative distribution of all predicted risk levels.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

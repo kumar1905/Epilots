@@ -1,0 +1,83 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EPilots | Aviation Control Panel</title>
+
+    <!-- Bootstrap 5 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+
+    {% block extra_css %}{% endblock %}
+</head>
+
+<body>
+
+    {% if request.session.userid %}
+    <!-- Sidebar -->
+    <nav id="sidebar">
+        <div class="p-4 mb-4">
+            <h4 class="fw-bold mb-0 text-white">EPILOTS</h4>
+            <span class="small text-muted">Aviation Prediction</span>
+        </div>
+
+        <div class="nav flex-column">
+            <a href="{% url 'Dashboard' %}"
+                class="nav-link {% if request.resolver_match.url_name == 'Dashboard' %}active{% endif %}">
+                <i class="fas fa-th-large"></i> Dashboard
+            </a>
+            <a href="{% url 'Predict_Landing_Type' %}"
+                class="nav-link {% if request.resolver_match.url_name == 'Predict_Landing_Type' %}active{% endif %}">
+                <i class="fas fa-plane-arrival"></i> Predict Landing
+            </a>
+            <a href="{% url 'History' %}"
+                class="nav-link {% if request.resolver_match.url_name == 'History' %}active{% endif %}">
+                <i class="fas fa-history"></i> History
+            </a>
+            <a href="{% url 'ViewYourProfile' %}"
+                class="nav-link {% if request.resolver_match.url_name == 'ViewYourProfile' %}active{% endif %}">
+                <i class="fas fa-user-circle"></i> Profile
+            </a>
+            <div class="mt-auto pt-5">
+                <a href="{% url 'logout' %}" class="nav-link text-danger">
+                    <i class="fas fa-sign-out-alt"></i> Logout
+                </a>
+            </div>
+        </div>
+    </nav>
+    {% endif %}
+
+    <!-- Main Content -->
+    <div id="main-content" {% if not request.session.userid %}style="margin-left: 0;" {% endif %}>
+        {% if not request.session.userid %}
+        <nav class="navbar navbar-expand-lg navbar-dark bg-transparent mb-4">
+            <div class="container">
+                <a class="navbar-brand fw-bold" href="#">EPILOTS</a>
+                <div class="ms-auto">
+                    <a href="{% url 'login' %}" class="btn btn-sm btn-outline-light me-2">Login</a>
+                    <a href="{% url 'Register1' %}" class="btn btn-sm btn-light">Register</a>
+                </div>
+            </div>
+        </nav>
+        {% endif %}
+
+        <div class="container-fluid fade-in">
+            {% block content %}{% endblock %}
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    {% block extra_js %}{% endblock %}
+</body>
+
+</html>

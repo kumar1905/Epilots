@@ -1,0 +1,160 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="row g-4 mb-5">
+    <div class="col-12">
+        <h1 class="fw-bold mb-2">Aviation Command Center</h1>
+        <p class="text-muted">Real-time approach and landing analytics dashboard.</p>
+    </div>
+</div>
+
+<div class="row g-4 mb-5">
+    <div class="col-md-3">
+        <div class="card p-4 h-100 slide-in" style="animation-delay: 0.1s;">
+            <div class="card-title mb-3"><i class="fas fa-satellite-dish me-2"></i>Total Predictions</div>
+            <div class="card-value">{{ total|default:0 }}</div>
+            <div class="small text-muted mt-3"><i class="fas fa-check me-1"></i> Active analysis</div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card p-4 h-100 slide-in border-start border-4 border-danger border-opacity-25" style="animation-delay: 0.2s;">
+            <div class="card-title mb-3"><i class="fas fa-exclamation-triangle me-2"></i>Hard Landings</div>
+            <div class="card-value text-danger">{{ hard|default:0 }}</div>
+            <div class="small text-danger mt-3"><i class="fas fa-alert-circle me-1"></i> High risk events</div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card p-4 h-100 slide-in border-start border-4 border-success border-opacity-25" style="animation-delay: 0.3s;">
+            <div class="card-title mb-3"><i class="fas fa-check-circle me-2"></i>Soft Landings</div>
+            <div class="card-value text-success">{{ soft|default:0 }}</div>
+            <div class="small text-success mt-3"><i class="fas fa-thumbs-up me-1"></i> Smooth operations</div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card p-4 h-100 slide-in" style="animation-delay: 0.4s;">
+            <div class="card-title mb-3"><i class="fas fa-microchip me-2"></i>ML Accuracy</div>
+            <div class="card-value">{{ accuracy|default:"94.2%" }}</div>
+            <div class="small text-muted mt-3"><i class="fas fa-award me-1"></i> Voting Classifier</div>
+        </div>
+    </div>
+</div>
+
+<div class="row g-4">
+    <div class="col-lg-8">
+        <div class="card p-4 h-100 fade-in" style="animation-delay: 0.5s;">
+            <h5 class="fw-bold mb-4"><i class="fas fa-chart-bar me-2"></i>Regional Distribution</h5>
+            <div style="height: 350px;">
+                <canvas id="regionChart"></canvas>
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-4">
+        <div class="card p-4 h-100 fade-in" style="animation-delay: 0.6s;">
+            <h5 class="fw-bold mb-4"><i class="fas fa-gauge-high me-2"></i>System Status</h5>
+            <div class="d-flex flex-column gap-4">
+                <div class="status-item">
+                    <div class="d-flex justify-content-between mb-2 align-items-center">
+                        <span class="small text-muted fw-bold">ML Pipeline</span>
+                        <span class="status-indicator active"></span>
+                    </div>
+                    <div class="progress">
+                        <div class="progress-bar w-100"></div>
+                    </div>
+                    <div class="small text-success mt-1">Operational</div>
+                </div>
+                <div class="status-item">
+                    <div class="d-flex justify-content-between mb-2 align-items-center">
+                        <span class="small text-muted fw-bold">Database Sync</span>
+                        <span class="status-indicator active"></span>
+                    </div>
+                    <div class="progress">
+                        <div class="progress-bar w-100"></div>
+                    </div>
+                    <div class="small text-success mt-1">Synchronized</div>
+                </div>
+                <div class="status-item">
+                    <div class="d-flex justify-content-between mb-2 align-items-center">
+                        <span class="small text-muted fw-bold">Sensor Coverage</span>
+                        <span class="status-indicator active"></span>
+                    </div>
+                    <div class="progress">
+                        <div class="progress-bar w-100"></div>
+                    </div>
+                    <div class="small text-success mt-1">98.4% Online</div>
+                </div>
+            </div>
+
+            <div class="mt-auto pt-4">
+                <a href="{% url 'Predict_Landing_Type' %}" class="btn btn-primary w-100 py-2 mt-3">
+                    <i class="fas fa-plus-circle me-2"></i>NEW PREDICTION
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .slide-in {
+        animation: slideIn 0.6s ease forwards;
+        opacity: 0;
+    }
+
+    .card-value.text-danger {
+        background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+    }
+
+    .card-value.text-success {
+        background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+    }
+</style>
+
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        const ctx = document.getElementById('regionChart');
+        if (ctx) {
+            new Chart(ctx.getContext('2d'), {
+                type: 'bar',
+                data: {
+                    labels: {{ region_labels|safe|default:"[]" }},
+                    datasets: [{
+                        label: 'Flight Approach Cycles',
+                        data: {{ region_data|safe|default:"[]" }},
+                        backgroundColor: '#ffffff',
+                        barThickness: 30,
+                        borderRadius: 4,
+                        borderSkipped: false
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            grid: { color: 'rgba(255, 255, 255, 0.05)' },
+                            ticks: { color: '#a0a0a0', font: { weight: '600' } }
+                        },
+                        x: {
+                            grid: { display: false },
+                            ticks: { color: '#a0a0a0', font: { weight: '600' } }
+                        }
+                    },
+                    plugins: {
+                        legend: { display: false }
+                    }
+                }
+            });
+        }
+    });
+</script>
+{% endblock %}

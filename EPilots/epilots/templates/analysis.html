@@ -1,0 +1,50 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <h2 class="fw-bold mb-3 text-white">Landing Prediction Analysis</h2>
+        <div class="card p-4 bg-darker">
+            <div class="row g-3">
+                <div class="col-md-6">
+                    <div class="small text-muted">Probability Distribution</div>
+                    {% if img_prob %}
+                    <img src="{{ img_prob }}" class="img-fluid" alt="probability">
+                    {% endif %}
+                    <div class="d-flex justify-content-between mt-2">
+                        <small class="text-danger fw-bold">Hard: {{ hard_prob }}</small>
+                        <small class="text-success fw-bold">Soft: {{ soft_prob }}</small>
+                    </div>
+                </div>
+                <div class="col-md-6 text-center">
+                    <div class="small text-muted">Confidence Score</div>
+                    {% if img_gauge %}
+                    <img src="{{ img_gauge }}" alt="gauge" style="width:160px;">
+                    {% endif %}
+                    <div class="fw-bold mt-2 text-white">{{ confidence }}</div>
+                </div>
+                <div class="col-12">
+                    <div class="small text-muted">Stability</div>
+                    <div class="stability-bar mt-2">
+                        <div class="stability-bar-fill" style="width: {{ stability }}%;"></div>
+                    </div>
+                </div>
+                <div class="col-12 mt-3">
+                    <div class="small text-muted mb-2">Risk Level</div>
+                    <div>
+                        <span class="status-indicator {% if risk == 'Low' %}active{% elif risk == 'Medium' %}warning{% else %}danger{% endif %}"></span>
+                        <span class="fw-bold">{{ risk }}</span>
+                    </div>
+                </div>
+                <div class="col-12 mt-4">
+                    <div class="small text-muted mb-2">Feature Impact</div>
+                    {% if img_impact %}
+                    <img src="{{ img_impact }}" class="img-fluid" alt="impact">
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,59 @@
+# CI workflow for EPilots Django project
+# How it works (short):
+# 1) GitHub Actions checks out the repository.
+# 2) It sets up a Python runner and installs dependencies from requirements.txt.
+# 3) It runs Django checks and applies migrations in a safe, ephemeral environment.
+# 4) It runs tests (if any) and reports results in the Actions UI.
+# Comments below explain each step in more detail.
+
+name: CI - Django
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    strategy:
+      matrix:
+        python-version: [3.9]
+
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v4
+
+    - name: Set up Python
+      uses: actions/setup-python@v4
+      with:
+        python-version: ${{ matrix.python-version }}
+
+    - name: Install dependencies
+      run: |
+        python -m pip install --upgrade pip
+        pip install -r requirements.txt
+
+    - name: Run Django checks
+      run: |
+        # Ensure DJANGO_SETTINGS_MODULE points to the project's settings
+        export DJANGO_SETTINGS_MODULE=epilots.settings
+        python epilots/manage.py check
+
+    - name: Apply migrations (ephemeral DB)
+      run: |
+        export DJANGO_SETTINGS_MODULE=epilots.settings
+        python epilots/manage.py migrate --noinput
+
+    - name: Run tests
+      run: |
+        export DJANGO_SETTINGS_MODULE=epilots.settings
+        python epilots/manage.py test
+
+# Technical notes:
+# - The workflow uses an ephemeral Ubuntu runner per job; nothing persists between runs.
+# - `actions/setup-python` installs the requested Python; `pip install -r requirements.txt` creates the runtime environment.
+# - `manage.py migrate` uses the default database configured in settings; for CI it's recommended to use SQLite or configure a test DB via secrets.
+# - Environment variables (secrets) can be added in the repository settings for production credentials; the workflow uses only the settings present in the repo by default.

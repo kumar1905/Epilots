@@ -1,0 +1,71 @@
+{% extends 'RUser/design.html' %}
+{% block userblock %}
+
+<div class="row justify-content-center">
+  <div class="col-lg-8">
+    <div class="card shadow-lg border-0 overflow-hidden">
+      <div class="card-header bg-black py-4 border-bottom border-primary text-center">
+        <div class="position-relative d-inline-block mb-3">
+          <div class="rounded-circle bg-primary bg-opacity-10 d-flex align-items-center justify-content-center"
+            style="width: 100px; height: 100px; border: 2px solid var(--aviation-primary);">
+            <i class="fas fa-user-pilot fa-3x text-primary"></i>
+          </div>
+          <span
+            class="position-absolute bottom-0 end-0 badge rounded-pill bg-success border border-dark border-2">Active</span>
+        </div>
+        <h3 class="mb-1 text-white fw-bold">{{ object.username|upper }}</h3>
+        <p class="text-muted small mb-0">Certified Pilot | Airline Operations</p>
+      </div>
+
+      <div class="card-body p-4 p-md-5">
+        <div class="row g-4">
+          <div class="col-12 mb-2">
+            <h6 class="text-primary text-uppercase small border-bottom border-primary border-opacity-25 pb-2">Profile
+              Information</h6>
+          </div>
+
+          <div class="col-md-6">
+            <div class="p-3 rounded bg-dark bg-opacity-50 border border-white border-opacity-10">
+              <label class="small text-muted d-block mb-1">Email Address</label>
+              <span class="fw-bold">{{ object.email }}</span>
+            </div>
+          </div>
+          <div class="col-md-6">
+            <div class="p-3 rounded bg-dark bg-opacity-50 border border-white border-opacity-10">
+              <label class="small text-muted d-block mb-1">Mobile Contact</label>
+              <span class="fw-bold">{{ object.phoneno }}</span>
+            </div>
+          </div>
+
+          <div class="col-md-6">
+            <div class="p-3 rounded bg-dark bg-opacity-50 border border-white border-opacity-10">
+              <label class="small text-muted d-block mb-1">Gender</label>
+              <span class="fw-bold">{{ object.gender }}</span>
+            </div>
+          </div>
+          <div class="col-md-6">
+            <div class="p-3 rounded bg-dark bg-opacity-50 border border-white border-opacity-10">
+              <label class="small text-muted d-block mb-1">Base Location</label>
+              <span class="fw-bold">{{ object.city }}, {{ object.country }}</span>
+            </div>
+          </div>
+
+          <div class="col-12 mt-4">
+            <div class="p-3 rounded bg-dark bg-opacity-50 border border-white border-opacity-10">
+              <label class="small text-muted d-block mb-1">Mailing Address</label>
+              <span class="fw-bold">{{ object.address }}</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="text-center mt-5">
+          <a href="{% url 'Predict_Landing_Type' %}" class="btn btn-aviation px-5">
+            <i class="fas fa-plane-arrival me-2"></i> START NEW PREDICTION
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+{% endblock %}

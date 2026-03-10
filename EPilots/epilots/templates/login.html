@@ -1,0 +1,62 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="auth-container">
+    <div class="card auth-card p-4 p-md-5">
+        <div class="text-center mb-5">
+            <i class="fas fa-plane-landing fa-3x mb-3 text-white"></i>
+            <h3 class="fw-bold">EPilots System</h3>
+            <p class="text-muted small">Aircraft Landing Prediction Platform</p>
+        </div>
+
+        {% if error %}
+        <div class="alert alert-danger bg-darker text-white border-color mb-4">
+            <i class="fas fa-exclamation-circle me-2"></i> {{ error }}
+        </div>
+        {% endif %}
+
+        <form method="POST">
+            {% csrf_token %}
+            <div class="mb-4">
+                <label>Username</label>
+                <div class="input-group">
+                    <span class="input-group-text"><i class="fas fa-user"></i></span>
+                    <input type="text" name="username" class="form-control" placeholder="Enter your username" required>
+                </div>
+            </div>
+            <div class="mb-4">
+                <label>Password</label>
+                <div class="input-group">
+                    <span class="input-group-text"><i class="fas fa-lock"></i></span>
+                    <input type="password" name="password" class="form-control" placeholder="••••••••" required>
+                </div>
+            </div>
+
+            <button type="submit" name="submit1" class="btn btn-primary w-100 py-3 mb-4">
+                <i class="fas fa-sign-in-alt me-2"></i> AUTHENTICATE
+            </button>
+
+            <div class="text-center">
+                <p class="text-muted small mb-0">New pilot? <a href="{% url 'Register1' %}"
+                        class="text-white fw-bold text-decoration-none">Create account</a></p>
+            </div>
+        </form>
+    </div>
+</div>
+
+<style>
+.auth-container::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: radial-gradient(circle at top left, rgba(255,255,255,0.1) 0%, transparent 50%),
+                radial-gradient(circle at bottom right, rgba(255,255,255,0.05) 0%, transparent 50%);
+    pointer-events: none;
+    z-index: -1;
+}
+</style>
+{% endblock %}

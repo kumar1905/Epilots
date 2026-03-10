@@ -1,0 +1,165 @@
+{% extends 'RUser/design.html' %}
+{% block userblock %}
+
+<div class="row justify-content-center">
+  <div class="col-lg-10">
+
+    <div class="card shadow-lg border-0 mb-4">
+
+      <div class="card-header bg-black py-3 border-bottom border-primary">
+        <h4 class="mb-0 text-primary">
+          <i class="fas fa-microchip me-2"></i>
+          ML Approach Prediction Engine
+        </h4>
+      </div>
+
+      {% if objs %}
+      <div class="result-panel mb-5 p-5 rounded-4 border-0 shadow-lg" style="background: rgba(255,255,255,0.03);">
+
+        <div class="text-center mb-5">
+          <h5 class="text-secondary text-uppercase mb-2" style="letter-spacing: 2px;">Primary Result</h5>
+          <h1 class="display-4 fw-bold {% if objs == 'Soft Landing' %}text-success{% else %}text-danger{% endif %}">
+            {{ objs }}
+          </h1>
+        </div>
+
+        <div class="row g-4 mb-5">
+          <div class="col-md-3">
+            <div class="p-3 border rounded-4 bg-black bg-opacity-25 text-center h-100">
+              <div class="text-secondary small text-uppercase fw-bold mb-2">Confidence</div>
+              <div class="fs-3 fw-bold" style="color: {{ conf_color }}">{{ confidence }}</div>
+            </div>
+          </div>
+          <div class="col-md-3">
+            <div class="p-3 border rounded-4 bg-black bg-opacity-25 text-center h-100">
+              <div class="text-secondary small text-uppercase fw-bold mb-2">Risk Level</div>
+              <div class="fs-4 d-flex align-items-center justify-content-center h-100">
+                <span
+                  class="risk-dot {% if risk == 'Low' %}bg-success{% elif risk == 'Medium' %}bg-warning{% else %}bg-danger{% endif %} shadow-sm"></span>
+                {{ risk }}
+              </div>
+            </div>
+          </div>
+          <div class="col-md-6">
+            <div class="p-3 border rounded-4 bg-black bg-opacity-25 h-100">
+              <div class="text-secondary small text-uppercase fw-bold mb-2">Stability Score</div>
+              <div class="progress mt-3" style="height: 12px;">
+                <div
+                  class="progress-bar-stability {% if stability < 30 %}stability-low{% elif stability < 70 %}stability-med{% else %}stability-high{% endif %}"
+                  style="width: {{ stability }}%"></div>
+              </div>
+              <div class="text-end small mt-2 fw-bold">{{ stability }}% Stability</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ANALYTICS SECTION -->
+        <h4 class="mb-4 text-white border-bottom border-secondary pb-2">
+          <i class="fas fa-microchip me-2"></i> Landing Prediction Analysis
+        </h4>
+
+        <div class="row g-4 align-items-center">
+          <!-- Probability Bar Chart -->
+          <div class="col-md-6">
+            <div class="card bg-black bg-opacity-25 border-0 rounded-4">
+              <div class="card-body text-center p-0">
+                <img src="{{ img_prob }}" alt="Probability Distribution" class="img-fluid rounded-4">
+              </div>
+            </div>
+          </div>
+
+          <!-- Feature Impact -->
+          <div class="col-md-6">
+            <div class="card bg-black bg-opacity-25 border-0 rounded-4">
+              <div class="card-body text-center p-0">
+                <img src="{{ img_impact }}" alt="Feature Influence" class="img-fluid rounded-4">
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-5 pt-4 text-center border-top border-secondary border-opacity-25">
+          <a href="{% url 'History' %}" class="btn btn-outline-light rounded-pill px-4">
+            <i class="fas fa-history me-2"></i> Review Flight Archives
+          </a>
+        </div>
+
+      </div>
+      {% endif %}
+
+
+      <form method="POST" class="row g-4">
+
+        {% csrf_token %}
+
+        <div class="col-md-4">
+          <label>Activity ID</label>
+          <input type="text" name="Activity_Id" class="form-control" required placeholder="e.g. FL-2026-X">
+        </div>
+
+        <div class="col-md-4">
+          <label>Airline Name</label>
+          <input type="text" name="Airline_Name" class="form-control" required placeholder="e.g. United Airlines">
+        </div>
+
+        <div class="col-md-4">
+          <label>IATA Code</label>
+          <input type="text" name="Operating_Airline_IATA_Code" class="form-control" placeholder="e.g. UA">
+        </div>
+
+        <div class="col-md-4">
+          <label>Aircraft Model</label>
+          <input type="text" name="Aircraft_Model" class="form-control" placeholder="e.g. Boeing 737">
+        </div>
+
+        <div class="col-md-4">
+          <label>Aircraft Type</label>
+          <input type="text" name="Landing_Aircraft_Type" class="form-control" placeholder="e.g. Narrow Body">
+        </div>
+
+        <div class="col-md-4">
+          <label>Body Type</label>
+          <input type="text" name="Aircraft_Body_Type" class="form-control" placeholder="e.g. Jet">
+        </div>
+
+        <div class="col-md-4">
+          <label>Landing Airport</label>
+          <input type="text" name="Landing_Airport" class="form-control" placeholder="e.g. SFO">
+        </div>
+
+        <div class="col-md-4">
+          <label>Region</label>
+          <input type="text" name="GEO_Region" class="form-control" placeholder="e.g. US West">
+        </div>
+
+        <div class="col-md-2">
+          <label>Landing Count</label>
+          <input type="number" name="Landing_Count" class="form-control" value="1">
+        </div>
+
+        <div class="col-md-2">
+          <label>Landed Weight</label>
+          <input type="number" name="Total_Landed_Weight" class="form-control" value="400000">
+        </div>
+
+        <input type="hidden" name="Landing_Date" value="{% now 'Y-m-d' %}">
+        <input type="hidden" name="Published_Airline" value="N/A">
+        <input type="hidden" name="Published_Airline_IATA_Code" value="N/A">
+        <input type="hidden" name="GEO_Summary" value="N/A">
+        <input type="hidden" name="Aircraft_Manufacturer" value="N/A">
+        <input type="hidden" name="Aircraft_Version" value="N/A">
+
+        <div class="col-12 text-center mt-5">
+          <button type="submit" class="btn btn-aviation w-100">
+            <i class="fas fa-plane-arrival me-2"></i> Compute Prediction Analytics
+          </button>
+        </div>
+
+      </form>
+
+    </div>
+  </div>
+</div>
+</div>
+
+{% endblock %}

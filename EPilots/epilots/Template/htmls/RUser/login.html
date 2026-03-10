@@ -1,0 +1,63 @@
+{% extends 'RUser/design.html' %}
+{% block userblock %}
+
+<div class="row justify-content-center align-items-center" style="min-height: 70vh;">
+	<div class="col-md-5">
+		<div class="card shadow-lg border-0 overflow-hidden">
+			<div class="card-header bg-black py-4 text-center border-bottom border-primary">
+				<i class="fas fa-plane-arrival fa-3x text-primary mb-3"></i>
+				<h3 class="mb-0 text-white fw-bold">PILOT LOGIN</h3>
+				<p class="text-muted small mt-2 mb-0">EPILOTS Approach Prediction System</p>
+			</div>
+			<div class="card-body p-5">
+				<form method="POST">
+					{% csrf_token %}
+					<div class="mb-4">
+						<label class="form-label small text-muted text-uppercase">Username</label>
+						<div class="input-group">
+							<span class="input-group-text bg-dark border-secondary text-muted"><i
+									class="fas fa-user"></i></span>
+							<input type="text" name="username"
+								class="form-control bg-dark text-white border-secondary shadow-none"
+								placeholder="Enter username" required>
+						</div>
+					</div>
+					<div class="mb-4">
+						<label class="form-label small text-muted text-uppercase">Password</label>
+						<div class="input-group">
+							<span class="input-group-text bg-dark border-secondary text-muted"><i
+									class="fas fa-lock"></i></span>
+							<input type="password" name="password"
+								class="form-control bg-dark text-white border-secondary shadow-none"
+								placeholder="••••••••" required>
+						</div>
+					</div>
+
+					<button type="submit" name="submit1" class="btn btn-aviation w-100 py-3 mb-4">
+						AUTHENTICATE & ENTER
+					</button>
+
+					<div class="text-center">
+						<p class="text-muted small">New Pilot? <a href="{% url 'Register1' %}"
+								class="text-primary text-decoration-none fw-bold">Register Account</a></p>
+						<hr class="opacity-10 my-4">
+						<a href="{% url 'serviceproviderlogin' %}"
+							class="text-muted small text-decoration-none hover-primary">
+							<i class="fas fa-user-shield me-1"></i> Global Service Provider Login
+						</a>
+					</div>
+				</form>
+			</div>
+		</div>
+	</div>
+</div>
+
+{% endblock %}
+
+{% block extra_css %}
+<style>
+	.hover-primary:hover {
+		color: var(--aviation-primary) !important;
+	}
+</style>
+{% endblock %}
